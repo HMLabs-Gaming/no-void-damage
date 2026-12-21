@@ -1,5 +1,7 @@
 # No Void Damage
 
+[![GitHub](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg)](https://github.com/HMLabs-Gaming/no-void-damage)
+
 A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage.
 
 ## Commands
