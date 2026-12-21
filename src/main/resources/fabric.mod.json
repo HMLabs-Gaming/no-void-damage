@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "no_void_damage",
+  "version": "${version}",
+  "name": "No Void Damage",
+  "icon": "icon-512.png",
+  "description": "Prevents players from taking damage from the void.",
+  "authors": ["Henry Meyer"],
+  "contact": {
+    "homepage": "https://gaming.hmlabs.eu/projects/mods/no-void-damage/",
+    "sources": "https://github.com/HMLabs-Gaming/no-void-damage"
+  },
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": ["de.hmlabs.novoiddamage.NoVoidDamage"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "0.170.0+26.3"
+  }
+}
