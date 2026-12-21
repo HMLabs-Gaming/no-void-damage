@@ -1,7 +1,6 @@
 # No Void Damage
 
-A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent
-players from taking void damage.
+A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage.
 
 ## Commands
 
