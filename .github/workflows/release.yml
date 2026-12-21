@@ -12,6 +12,8 @@ jobs:
     uses: HMLabs-Gaming/release-workflows/.github/workflows/release-artifacts.yml@main
     with:
       project-slug: no-void-damage
+      modrinth-project-id: IOtPezW9
+      curseforge-project-id: "1892675"
       java-version: "25"
       build-command: "bash ./gradlew --no-daemon build"
       artifacts-json: '[{"path":"build/libs/no-void-damage-{version}.jar","loader":"fabric"}]'
