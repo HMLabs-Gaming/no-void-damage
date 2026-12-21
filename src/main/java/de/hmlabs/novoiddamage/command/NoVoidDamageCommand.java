@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.Permissions;
+import net.minecraft.server.permissions.PermissionCheck;
 
 public final class NoVoidDamageCommand {
     private static final String PREFIX = "[No Void Damage] ";
@@ -18,7 +20,7 @@ public final class NoVoidDamageCommand {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                 dispatcher.register(Commands.literal("novoiddamage")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                         .executes(context -> showUsage(context.getSource()))
                         .then(Commands.literal("on").executes(context -> setProtection(context.getSource(), true)))
                         .then(Commands.literal("off").executes(context -> setProtection(context.getSource(), false)))

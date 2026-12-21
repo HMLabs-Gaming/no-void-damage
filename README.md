@@ -2,7 +2,7 @@
 
 [![GitHub](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/available/github_vector.svg)](https://github.com/HMLabs-Gaming/no-void-damage)
 
-A server-side Fabric mod for Minecraft 26.3 that lets server operators prevent players from taking void damage.
+A server-side Fabric mod for Minecraft 26.4 that lets server operators prevent players from taking void damage.
 
 ## Commands
 
@@ -17,4 +17,4 @@ The setting is shared by all players and is stored in `<world>/no_void_damage.js
 
 ## Build
 
-Run `.\gradlew.bat build` with Java 25. The installable server mod is `build/libs/no-void-damage-26.3-1.0.0.jar`.
+Run `.\gradlew.bat build` with Java 25. The installable server mod is `build/libs/no-void-damage-26.4-1.0.0.jar`.
