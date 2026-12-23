@@ -17,4 +17,4 @@ The setting is shared by all players and is stored in `<world>/no_void_damage.js
 
 ## Build
 
-Run `.\gradlew.bat build` with Java 25. The installable server mod is `build/libs/no-void-damage-26.4.1-1.0.0.jar`.
+Run `.\gradlew.bat build` with Java 25. The installable server mod is `build/libs/no-void-damage-26.4.1-1.1.1.jar`.

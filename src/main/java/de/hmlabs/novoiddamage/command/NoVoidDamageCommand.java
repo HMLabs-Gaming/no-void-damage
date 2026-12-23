@@ -1,11 +1,11 @@
 package de.hmlabs.novoiddamage.command;
 
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import de.hmlabs.novoiddamage.config.NoVoidDamageConfig;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.permissions.PermissionCheck;
@@ -26,7 +26,7 @@ public final class NoVoidDamageCommand {
                         .then(Commands.literal("off").executes(context -> setProtection(context.getSource(), false)))
                         .then(Commands.literal("toggle").executes(context -> toggleProtection(context.getSource())))
                         .then(Commands.literal("status").executes(context -> showStatus(context.getSource())))
-                        .then(Commands.argument("subcommand", StringArgumentType.word())
+                        .then(Commands.argument("subcommand", StringArgument.word())
                                 .executes(context -> showUsage(context.getSource())))));
     }
 
