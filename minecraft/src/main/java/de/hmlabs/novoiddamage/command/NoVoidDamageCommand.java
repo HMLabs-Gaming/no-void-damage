@@ -1,8 +1,8 @@
 package de.hmlabs.novoiddamage.command;
 
 import com.mojang.brigadier.Command;
+import com.mojang.brigadier.CommandDispatcher;
 import de.hmlabs.novoiddamage.config.NoVoidDamageConfig;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.StringArgument;
@@ -17,17 +17,16 @@ public final class NoVoidDamageCommand {
     private NoVoidDamageCommand() {
     }
 
-    public static void register() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-                dispatcher.register(Commands.literal("novoiddamage")
-                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
-                        .executes(context -> showUsage(context.getSource()))
-                        .then(Commands.literal("on").executes(context -> setProtection(context.getSource(), true)))
-                        .then(Commands.literal("off").executes(context -> setProtection(context.getSource(), false)))
-                        .then(Commands.literal("toggle").executes(context -> toggleProtection(context.getSource())))
-                        .then(Commands.literal("status").executes(context -> showStatus(context.getSource())))
-                        .then(Commands.argument("subcommand", StringArgument.word())
-                                .executes(context -> showUsage(context.getSource())))));
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("novoiddamage")
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                .executes(context -> showUsage(context.getSource()))
+                .then(Commands.literal("on").executes(context -> setProtection(context.getSource(), true)))
+                .then(Commands.literal("off").executes(context -> setProtection(context.getSource(), false)))
+                .then(Commands.literal("toggle").executes(context -> toggleProtection(context.getSource())))
+                .then(Commands.literal("status").executes(context -> showStatus(context.getSource())))
+                .then(Commands.argument("subcommand", StringArgument.word())
+                        .executes(context -> showUsage(context.getSource()))));
     }
 
     private static int setProtection(CommandSourceStack source, boolean enabled) {

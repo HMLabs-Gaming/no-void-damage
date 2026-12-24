@@ -1,0 +1,13 @@
+name: NoVoidDamage
+main: de.hmlabs.novoiddamage.NoVoidDamagePlugin
+version: "${version}"
+api-version: "26.4.1"
+author: Henry Meyer
+commands:
+  novoiddamage:
+    description: Manage void damage protection
+    usage: /novoiddamage <on|off|toggle|status>
+    permission: novoiddamage.admin
+permissions:
+  novoiddamage.admin:
+    default: op

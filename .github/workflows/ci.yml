@@ -15,5 +15,9 @@ jobs:
       java-version: "25"
       build-command: "bash ./gradlew --no-daemon build"
       artifact-paths: |
-        build/libs/*.jar
+        fabric/build/libs/no-void-damage-fabric-*.jar
+        neoforge/build/libs/no-void-damage-neoforge-*.jar
+        bukkit/build/libs/no-void-damage-bukkit-*.jar
+        !fabric/build/libs/*-sources.jar
+        !neoforge/build/libs/*-sources.jar
       artifact-name: mod-build

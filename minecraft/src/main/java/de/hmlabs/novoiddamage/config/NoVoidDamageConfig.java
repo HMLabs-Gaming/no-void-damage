@@ -3,7 +3,8 @@ package de.hmlabs.novoiddamage.config;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
-import de.hmlabs.novoiddamage.NoVoidDamage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -16,6 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 public final class NoVoidDamageConfig {
+    private static final Logger LOGGER = LoggerFactory.getLogger("no_void_damage");
     private static final String FILE_NAME = "no_void_damage.json";
     private static Path configPath;
     private static boolean enabled;
@@ -41,13 +43,13 @@ public final class NoVoidDamageConfig {
 
             if (enabledValue == null || !enabledValue.isJsonPrimitive()
                     || !enabledValue.getAsJsonPrimitive().isBoolean()) {
-                NoVoidDamage.LOGGER.warn("Invalid enabled value in {}; disabling void protection.", configPath);
+                LOGGER.warn("Invalid enabled value in {}; disabling void protection.", configPath);
             } else {
                 enabled = enabledValue.getAsBoolean();
                 valid = true;
             }
         } catch (IOException | JsonParseException exception) {
-            NoVoidDamage.LOGGER.error("Could not read {}; void protection is disabled.", configPath, exception);
+            LOGGER.error("Could not read {}; void protection is disabled.", configPath, exception);
         }
 
         if (!valid) {
@@ -87,12 +89,12 @@ public final class NoVoidDamageConfig {
             }
             return true;
         } catch (IOException exception) {
-            NoVoidDamage.LOGGER.error("Could not save {}; the protection setting was not changed.", configPath, exception);
+            LOGGER.error("Could not save {}; the protection setting was not changed.", configPath, exception);
             if (temporaryPath != null) {
                 try {
                     Files.deleteIfExists(temporaryPath);
                 } catch (IOException cleanupException) {
-                    NoVoidDamage.LOGGER.warn("Could not remove temporary configuration file {}.", temporaryPath, cleanupException);
+                    LOGGER.warn("Could not remove temporary configuration file {}.", temporaryPath, cleanupException);
                 }
             }
             return false;

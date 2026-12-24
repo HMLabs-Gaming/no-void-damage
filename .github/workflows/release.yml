@@ -1,4 +1,3 @@
-# Caller example: copy to the consuming mod repository at .github/workflows/release.yml.
 name: Mod Release
 on:
   release:
@@ -16,5 +15,8 @@ jobs:
       curseforge-project-id: "1892675"
       java-version: "25"
       build-command: "bash ./gradlew --no-daemon build"
-      artifacts-json: '[{"path":"build/libs/no-void-damage-{version}.jar","loader":"fabric"}]'
+      artifacts-json: >-
+        [{"path":"fabric/build/libs/no-void-damage-fabric-{version}.jar","loader":"fabric","publish":{"modrinth":"fabric","curseforge":"fabric"}},
+         {"path":"neoforge/build/libs/no-void-damage-neoforge-{version}.jar","loader":"neoforge","publish":{"modrinth":"neoforge","curseforge":"neoforge"}},
+         {"path":"bukkit/build/libs/no-void-damage-bukkit-{version}.jar","loader":"bukkit","publish":{"modrinth":["bukkit","spigot","paper","purpur"]}}]
     secrets: inherit

@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="no_void_damage"
+version="${version}"
+displayName="No Void Damage"
+authors="Henry Meyer"
+description="Prevents players from taking damage from the void."
+
+[[dependencies.no_void_damage]]
+modId="neoforge"
+type="required"
+versionRange="[26.4.1.5-beta,26.4.2)"
+side="SERVER"
+
+[[dependencies.no_void_damage]]
+modId="minecraft"
+type="required"
+versionRange="[26.4.1]"
+side="SERVER"

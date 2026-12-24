@@ -1,53 +1,36 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'base'
 }
 
-version = project.mod_version
-group = project.maven_group
+subprojects {
+    apply plugin: 'java'
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+    base.archivesName = "${rootProject.archives_base_name}-${project.name}"
 
-base {
-    archivesName = project.archives_base_name
-}
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    }
 
-dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-}
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 25
+        options.encoding = 'UTF-8'
+    }
 
-loom {
-    mods {
-        "no_void_damage" {
-            sourceSet sourceSets.main
+    def modVersion = version.toString()
+    processResources {
+        inputs.property 'version', modVersion
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml', 'plugin.yml']) {
+            expand version: modVersion
         }
     }
-}
 
-def modVersion = project.version.toString()
-
-processResources {
-    inputs.property "version", modVersion
-    from("icon-512.png")
-
-    filesMatching("fabric.mod.json") {
-        expand "version": modVersion
+    jar {
+        from(rootProject.file('LICENSE'))
     }
-}
 
-tasks.withType(JavaCompile).configureEach {
-    options.release = 25
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-    withSourcesJar()
-}
-
-def projectName = project.name
-
-jar {
-    from("LICENSE") {
-        rename { "${it}_${projectName}" }
+    if (name != 'bukkit') {
+        sourceSets.main.java.srcDir(rootProject.file('minecraft/src/main/java'))
+        java.withSourcesJar()
     }
 }

@@ -8,3 +8,5 @@ pluginManagement {
 }
 
 rootProject.name = 'no-void-damage'
+
+include 'fabric', 'neoforge', 'bukkit'

@@ -1,0 +1,7 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+neoForge {
+    version = project.neoforge_version
+}
