@@ -13,6 +13,10 @@ jobs:
       project-slug: no-void-damage
       modrinth-project-id: IOtPezW9
       curseforge-project-id: "1892675"
+      hangar-project-slug: No-Void-Damage
+      hangar-channel: Release
+      hangar-files: '[{"url":true,"externalUrl":"https://github.com/HMLabs-Gaming/no-void-damage/releases/download/{tag}/no-void-damage-{version}-bukkit.jar","platforms":["PAPER"]}]'
+      hangar-platform-dependencies: '{"PAPER":["26.4.1"]}'
       java-version: "25"
       build-command: "bash ./gradlew --no-daemon build"
       artifacts-json: >-
