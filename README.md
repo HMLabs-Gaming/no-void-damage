@@ -33,9 +33,9 @@ Fabric and NeoForge store the setting in `<world>/no_void_damage.json`. The Bukk
 
 Run `./gradlew build` or `.\gradlew.bat build` with Java 25. The three installable files are:
 
-- `fabric/build/libs/no-void-damage-fabric-26.4.1-1.2.0.jar`
-- `neoforge/build/libs/no-void-damage-neoforge-26.4.1-1.2.0.jar`
-- `bukkit/build/libs/no-void-damage-bukkit-26.4.1-1.2.0.jar`
+- `fabric/build/libs/no-void-damage-fabric-26.4.1-1.3.0.jar`
+- `neoforge/build/libs/no-void-damage-neoforge-26.4.1-1.3.0.jar`
+- `bukkit/build/libs/no-void-damage-bukkit-26.4.1-1.3.0.jar`
 
 The two mod builds compile the same commands and world storage from `minecraft/src/main/java`. Use the version in `gradle.properties` as the release tag.
 

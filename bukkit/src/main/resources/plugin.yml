@@ -1,5 +1,5 @@
 name: NoVoidDamage
-main: de.hmlabs.novoiddamage.NoVoidDamagePlugin
+main: eu.hmlabs.novoiddamage.NoVoidDamagePlugin
 version: "${version}"
 api-version: "26.4.1"
 author: Henry Meyer

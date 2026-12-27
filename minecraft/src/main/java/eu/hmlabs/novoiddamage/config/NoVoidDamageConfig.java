@@ -1,4 +1,4 @@
-package de.hmlabs.novoiddamage.config;
+package eu.hmlabs.novoiddamage.config;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParseException;

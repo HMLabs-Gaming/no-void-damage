@@ -13,7 +13,7 @@
   "license": "MIT",
   "environment": "server",
   "entrypoints": {
-    "main": ["de.hmlabs.novoiddamage.NoVoidDamage"]
+    "main": ["eu.hmlabs.novoiddamage.NoVoidDamage"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",

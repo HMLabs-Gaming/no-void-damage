@@ -1,8 +1,8 @@
-package de.hmlabs.novoiddamage.command;
+package eu.hmlabs.novoiddamage.command;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import de.hmlabs.novoiddamage.config.NoVoidDamageConfig;
+import eu.hmlabs.novoiddamage.config.NoVoidDamageConfig;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.StringArgument;

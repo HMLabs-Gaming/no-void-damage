@@ -1,4 +1,4 @@
-package de.hmlabs.novoiddamage;
+package eu.hmlabs.novoiddamage;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;

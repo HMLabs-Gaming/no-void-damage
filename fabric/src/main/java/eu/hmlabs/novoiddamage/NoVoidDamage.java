@@ -1,7 +1,7 @@
-package de.hmlabs.novoiddamage;
+package eu.hmlabs.novoiddamage;
 
-import de.hmlabs.novoiddamage.command.NoVoidDamageCommand;
-import de.hmlabs.novoiddamage.config.NoVoidDamageConfig;
+import eu.hmlabs.novoiddamage.command.NoVoidDamageCommand;
+import eu.hmlabs.novoiddamage.config.NoVoidDamageConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;

@@ -1,7 +1,7 @@
-package de.hmlabs.novoiddamage;
+package eu.hmlabs.novoiddamage;
 
-import de.hmlabs.novoiddamage.command.NoVoidDamageCommand;
-import de.hmlabs.novoiddamage.config.NoVoidDamageConfig;
+import eu.hmlabs.novoiddamage.command.NoVoidDamageCommand;
+import eu.hmlabs.novoiddamage.config.NoVoidDamageConfig;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.common.Mod;
